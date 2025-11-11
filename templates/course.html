@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Courses</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #f0f4ff, #d9e4ff);
+      margin: 0;
+      text-align: center;
+      padding: 30px;
+    }
+    header {
+      background: #2575fc;
+      color: white;
+      padding: 20px;
+      font-size: 30px;
+      border-radius: 10px;
+      margin-bottom: 30px;
+    }
+    .course-container {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 25px;
+    }
+    .course-card {
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      width: 280px;
+      padding: 20px;
+      transition: transform 0.3s, box-shadow 0.3s;
+      text-decoration: none;
+      color: #2575fc;
+    }
+    .course-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+    .course-card h3 {
+      margin-bottom: 10px;
+    }
+    .course-card p {
+      color: #555;
+      font-size: 14px;
+    }
+    .back-home {
+      margin-top: 30px;
+      display: inline-block;
+      background: #2575fc;
+      color: white;
+      padding: 10px 25px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background 0.3s;
+    }
+    .back-home:hover {
+      background: #6a11cb;
+    }
+  </style>
+</head>
+<body>
+  <header>📘 Available Courses</header>
+  <div class="course-container">
+    {% for course in courses %}
+      <a class="course-card" href="{{ url_for('course_detail', course_id=course.id) }}">
+        <h3>{{ course.title }}</h3>
+        <p>{{ course.description }}</p>
+      </a>
+    {% endfor %}
+  </div>
+  <a class="back-home" href="{{ url_for('home') }}">🏠 Back to Home</a>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Learning Portal - Dashboard</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+      margin: 0;
+      text-align: center;
+      color: #333;
+    }
+
+    header {
+      background: #007bff;
+      color: white;
+      padding: 25px;
+      font-size: 28px;
+      font-weight: 600;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .dashboard {
+      margin-top: 50px;
+    }
+
+    .welcome {
+      font-size: 24px;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      color: #555;
+      font-size: 18px;
+      margin-bottom: 40px;
+    }
+
+    .cards {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 30px;
+    }
+
+    .card {
+      background: white;
+      width: 280px;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+    }
+
+    .card h3 {
+      color: #007bff;
+      font-size: 22px;
+      margin-bottom: 15px;
+    }
+
+    .btn {
+      text-decoration: none;
+      color: white;
+      background: #007bff;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+
+    .btn:hover {
+      background: #0056b3;
+    }
+
+    footer {
+      margin-top: 60px;
+      padding: 15px;
+      background: #f0f0f0;
+      color: #555;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <header>Welcome, {{ username }} 👋</header>
+
+  <section class="dashboard">
+    <div class="welcome">Hi {{ username }}, ready to continue learning?</div>
+    <div class="subtitle">Select an option below to get started:</div>
+
+    <div class="cards">
+      <div class="card">
+        <h3>📘 View All Courses</h3>
+        <p>Browse all available courses and start learning at your own pace.</p>
+        <a href="{{ url_for('course_list') }}" class="btn">Explore Courses</a>
+      </div>
+
+      <div class="card">
+        <h3>🧠 Your Progress</h3>
+        <p>Check your quiz scores and course completion statistics.</p>
+        <!-- ✅ Updated link here -->
+        <a href="{{ url_for('progress') }}" class="btn">View Progress</a>
+      </div>
+
+      <div class="card">
+        <h3>🚪 Logout</h3>
+        <p>Done for now? You can safely log out anytime.</p>
+        <a href="{{ url_for('logout') }}" class="btn">Logout</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>© 2025 Learning Portal | Designed by Anakha 💙</footer>
+</body>
+</html>

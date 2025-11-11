@@ -1,0 +1,12 @@
+[
+    {
+        "id": 1,
+        "title": "Python Basics",
+        "lessons": ["Introduction to Python", "Variables and Data Types", "Control Structures"]
+    },
+    {
+        "id": 2,
+        "title": "Web Development",
+        "lessons": ["HTML & CSS Basics", "JavaScript Intro", "Flask Framework"]
+    }
+]

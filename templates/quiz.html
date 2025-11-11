@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ quiz.title }}</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            background: #f4f4f4; 
+            text-align: center; 
+            margin: 0;
+        }
+        header { 
+            background: #007bff; 
+            color: white; 
+            padding: 20px; 
+            font-size: 25px; 
+        }
+        form { 
+            background: white; 
+            width: 60%; 
+            margin: 30px auto; 
+            padding: 20px; 
+            border-radius: 10px; 
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1); 
+            text-align: left;
+        }
+        h3 { color: #333; }
+        label { display: block; margin-bottom: 8px; cursor: pointer; }
+        input[type="radio"] { margin-right: 10px; }
+        button { 
+            background: #007bff; 
+            color: white; 
+            padding: 10px 20px; 
+            border: none; 
+            border-radius: 5px; 
+            cursor: pointer; 
+            margin-top: 15px;
+        }
+        button:hover { background: #0056b3; }
+        hr { margin: 15px 0; }
+    </style>
+</head>
+<body>
+    <header>{{ quiz.title }}</header>
+
+    {% if not submitted %}
+        <form method="post">
+            {% for q in quiz.questions %}
+                {# store the outer question index in a variable so inner loop can use it #}
+                {% set qindex = loop.index0 %}
+                <h3>{{ loop.index }}. {{ q.question }}</h3>
+
+                {% for option in q.options %}
+                    <label>
+                        <input 
+                            type="radio" 
+                            name="q{{ qindex }}" 
+                            value="{{ option }}" 
+                            {% if loop.first %}required{% endif %}>
+                        {{ option }}
+                    </label>
+                {% endfor %}
+
+                <hr>
+            {% endfor %}
+            <button type="submit">Submit Quiz</button>
+        </form>
+
+    {% else %}
+        <div style="background:white; width:50%; margin:50px auto; padding:20px; border-radius:10px; box-shadow:0 3px 8px rgba(0,0,0,0.2);">
+            <h2>Quiz Completed!</h2>
+            <p>You scored <strong>{{ score }}/{{ total }}</strong></p>
+            <a href="{{ url_for('course_list') }}">← Back to Courses</a> |
+            <a href="{{ url_for('home') }}">🏠 Home</a>
+
+
+        </div>
+    {% endif %}
+</body>
+</html>

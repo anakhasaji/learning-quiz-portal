@@ -1,0 +1,54 @@
+[
+  {
+    "course_id": 1,
+    "title": "Python Basics Quiz",
+    "questions": [
+      {
+        "question": "Which of these is a Python data type?",
+        "options": ["List", "Queue", "Stack"],
+        "answer": "List"
+      },
+      {
+        "question": "What keyword defines a function in Python?",
+        "options": ["def", "function", "lambda"],
+        "answer": "def"
+      },
+      {
+        "question": "Which symbol is used to comment a single line in Python?",
+        "options": ["//", "#", "/* */"],
+        "answer": "#"
+      },
+      {
+        "question": "What is the output of len([10, 20, 30])?",
+        "options": ["2", "3", "4"],
+        "answer": "3"
+      }
+    ]
+  },
+  {
+    "course_id": 2,
+    "title": "Web Development Quiz",
+    "questions": [
+      {
+        "question": "Which tag is used for creating hyperlinks?",
+        "options": ["<a>", "<p>", "<h1>"],
+        "answer": "<a>"
+      },
+      {
+        "question": "Which language is used for styling web pages?",
+        "options": ["HTML", "CSS", "JavaScript"],
+        "answer": "CSS"
+      },
+      {
+        "question": "Which of the following is a JavaScript framework?",
+        "options": ["React", "Django", "Flask"],
+        "answer": "React"
+      },
+      {
+        "question": "Which HTML tag is used to display an image?",
+        "options": ["<div>", "<img>", "<span>"],
+        "answer": "<img>"
+      }
+    ]
+  }
+]
